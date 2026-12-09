@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANIMATION</title>
+    <style>
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            box-sizing: border-box;
+            width: 78%;
+            margin: 0 auto;
+            padding: 8px clamp(8px, 3vw, 40px);
+        }
+
+        h1 {
+            font-family: "Yu Gothic UI", sans-serif;
+            font-weight: 600;
+            font-size: clamp(13px, 1.8vw, 24px);
+            color: #5b5b5b;
+            letter-spacing: -0.05em;
+            transform: scaleY(0.85);
+            transform-origin: left;
+            margin: 0;
+            text-align: left;
+        }
+
+        h1 a, nav a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: clamp(31.8816px, 14.74524vw, 199.26px);
+            margin-left: clamp(12px, 4vw, 48px);
+            font-family: "Yu Gothic UI", sans-serif;
+            font-weight: 600;
+            font-size: clamp(11px, 1.5vw, 20px);
+            color: #5b5b5b;
+            letter-spacing: -0.05em;
+            transform: scaleY(0.85);
+            transform-origin: left;
+        }
+
+        nav a {
+            white-space: nowrap;
+        }
+
+        .animation-reel {
+            width: min(78%, 960px);
+            margin: 30px auto 0;
+        }
+
+        .animation-reel h2 {
+            margin: 0 0 16px;
+            color: #5b5b5b;
+            font-family: "Yu Gothic UI", sans-serif;
+            font-size: clamp(18px, 2vw, 28px);
+            font-weight: 600;
+            letter-spacing: -0.05em;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+        }
+
+        .action-sequence-video {
+            margin-top: 125px;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .animation-columns {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(24px, 4vw, 48px);
+            width: min(78%, 1200px);
+            margin: 64px auto;
+        }
+
+        .animation-columns h2 {
+            margin: 0 0 16px;
+            color: #5b5b5b;
+            font-family: "Yu Gothic UI", sans-serif;
+            font-size: clamp(18px, 2vw, 28px);
+            font-weight: 600;
+            letter-spacing: -0.05em;
+        }
+
+        .lupin-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .lupin-gallery img:first-child {
+            grid-column: 1 / -1;
+        }
+
+        .lupin-gallery img,
+        .timeline-art {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .timeline-art {
+            margin-top: 0;
+        }
+
+        .lupin-action-sequence {
+            margin-top: 48px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                width: 100%;
+            }
+
+            .animation-reel {
+                width: calc(100% - 32px);
+            }
+
+            .animation-columns {
+                width: calc(100% - 32px);
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><a href="index.html">JACOB BRAIN</a></h1>
+        <nav>
+            <a href="animation.html">ANIMATION</a>
+            <a href="other.html">OTHER</a>
+            <a href="about.html">ABOUT</a>
+        </nav>
+    </header>
+    <main class="animation-reel">
+        <h2>Animation Reel</h2>
+        <div class="video-frame">
+            <iframe
+                src="https://www.youtube.com/embed/zEnwS-w2IGw"
+                title="Animation reel"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </main>
+    <section class="animation-columns">
+        <section class="video-column">
+            <h2>Character Acting (Jujutsu Kaisen)</h2>
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/xCm7G-I2WVU"
+                    title="Character Acting (Jujutsu Kaisen)"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <section class="lupin-action-sequence">
+                <h2>Action Sequence (Lupin the Third)</h2>
+                <div class="lupin-gallery">
+                    <img src="animation/lupin%205.webp" alt="Lupin animation 5" loading="lazy">
+                    <img src="animation/lupin%201.webp" alt="Lupin animation 1" loading="lazy">
+                    <img src="animation/lupin%203.webp" alt="Lupin animation 3" loading="lazy">
+                </div>
+            </section>
+        </section>
+        <section class="gif-column">
+            <h2>Walk Cycle (Gurren Lagann)</h2>
+            <img class="timeline-art" src="animation/Timeline%201%20copy.webp" alt="Kamina walk cycle from Gurren Lagann" loading="lazy">
+            <div class="video-frame action-sequence-video">
+                <iframe
+                    src="https://www.youtube.com/embed/LLZbYjLB6gU"
+                    title="Action sequence (Lupin the Third)"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+    </section>
+</body>
+</html>

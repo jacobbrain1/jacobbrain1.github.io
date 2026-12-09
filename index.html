@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JACOB BRAIN</title>
+    <style>
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            box-sizing: border-box;
+            width: 78%;
+            margin: 0 auto;
+            padding: 8px clamp(8px, 3vw, 40px);
+        }
+
+        h1 {
+            font-family: "Yu Gothic UI", sans-serif;
+            font-weight: 600;
+            font-size: clamp(13px, 1.8vw, 24px);
+            color: #5b5b5b;
+            letter-spacing: -0.05em;
+            transform: scaleY(0.85);
+            transform-origin: left;
+            margin: 0;
+            text-align: left;
+        }
+
+        h1 a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: clamp(31.8816px, 14.74524vw, 199.26px);
+            margin-left: clamp(12px, 4vw, 48px);
+            font-family: "Yu Gothic UI", sans-serif;
+            font-weight: 600;
+            font-size: clamp(11px, 1.5vw, 20px);
+            color: #5b5b5b;
+            letter-spacing: -0.05em;
+            transform: scaleY(0.85);
+            transform-origin: left;
+        }
+
+        nav a {
+            color: inherit;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .gif-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: calc(100% + 16px);
+            margin-top: 30px;
+            margin-left: -8px;
+        }
+
+        .gif-row a {
+            display: block;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .gif-row img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .contact-actions {
+            position: fixed;
+            left: 24px;
+            bottom: 24px;
+            z-index: 10;
+        }
+
+        .email-text {
+            align-self: center;
+            margin: 0;
+            font-family: "Yu Gothic UI", sans-serif;
+            font-weight: 600;
+            font-size: clamp(11px, 1.5vw, 20px);
+            color: #5b5b5b;
+            letter-spacing: -0.05em;
+            transform: scaleY(0.85);
+            transform-origin: left;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+            .contact-actions {
+                left: 16px;
+                bottom: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><a href="index.html">JACOB BRAIN</a></h1>
+        <nav>
+            <a href="animation.html">ANIMATION</a>
+            <a href="other.html">OTHER</a>
+            <a href="about.html">ABOUT</a>
+        </nav>
+    </header>
+    <main class="gif-row">
+        <a href="animation.html"><img src="gIfs/higaruma.gif" alt="Higaruma animation"></a>
+        <a href="animation.html"><img src="gIfs/lupin.gif" alt="Lupin animation"></a>
+        <a href="animation.html"><img src="gIfs/Kamina.gif" alt="Kamina animation"></a>
+    </main>
+    <div class="contact-actions">
+        <p class="email-text">Email: jacobbrain100@gmail.com</p>
+    </div>
+</body>
+</html>
