@@ -123,6 +123,14 @@
         .lupin-action-sequence {
             margin-top: 48px;
         }
+
+        .contact-actions {
+            position: fixed;
+            left: 24px;
+            bottom: 24px;
+            z-index: 10;
+        }
+
          .email-text {
             align-self: center;
             margin: 0;
@@ -148,6 +156,13 @@
             .animation-columns {
                 width: calc(100% - 32px);
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-actions {
+                left: 16px;
+                bottom: 16px;
             }
         }
     </style>

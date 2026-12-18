@@ -70,6 +70,14 @@
             font-size: clamp(12px, 1.5vw, 16px);
             line-height: 1.6;
         }
+
+        .contact-actions {
+            position: fixed;
+            left: 24px;
+            bottom: 24px;
+            z-index: 10;
+        }
+
          .email-text {
             align-self: center;
             margin: 0;
@@ -90,6 +98,13 @@
 
             .speakerdeck {
                 width: calc(100% - 32px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-actions {
+                left: 16px;
+                bottom: 16px;
             }
         }
 
