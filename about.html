@@ -67,7 +67,7 @@
             margin-top: 8px;
             color: #1060ff;
             font-family: "Yu Gothic UI", sans-serif;
-            font-size: clamp(12px, 1.5vw, 16px);
+            font-size: clamp(16px, 1.5vw, 20px);
             font-weight: 600;
             text-decoration: underline;
         }
@@ -76,12 +76,20 @@
         .resume-link:focus-visible {
             color: #9cbdff;
         }
+
+        .contact-actions {
+            position: fixed;
+            left: 24px;
+            bottom: 24px;
+            z-index: 10;
+        }
+
          .email-text {
             align-self: center;
             margin: 0;
             font-family: "Yu Gothic UI", sans-serif;
             font-weight: 600;
-            font-size: clamp(11px, 1.5vw, 20px);
+            font-size: clamp(22px, 1.5vw, 40px);
             color: #5b5b5b;
             letter-spacing: -0.05em;
             transform: scaleY(0.85);
@@ -96,6 +104,13 @@
 
             .bio-section {
                 width: calc(100% - 32px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-actions {
+                left: 16px;
+                bottom: 16px;
             }
         }
     </style>
