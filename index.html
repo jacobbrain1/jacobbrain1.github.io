@@ -37,19 +37,64 @@
             padding-right: 10px;
         }
         .img-container {
-            display: flex;
-            align-items: baseline;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: 100%;
+            max-width: 97.5vmax;
+            margin: 0 auto;
+        }
+
+        .img-container + .img-container {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            max-width: 65vmax;
         }
 
         .img-container img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 32.5 / 33;
+            object-fit: cover;
             transition: transform 0.2s ease;
         }
 
         .img-container img:hover {
             transform: scale(1.02);
-            width: 33vmax;
             opacity: 0.5;
+        }
+
+        @media (max-width: 600px) {
+            .heading-row {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.25rem 0.75rem;
+                padding: 0.5rem;
+            }
+
+            .heading-row h1 {
+                flex: 0 0 100%;
+                padding-top: 0.5rem;
+                text-align: center;
+                font-size: clamp(1rem, 5vw, 1.4rem);
+                white-space: normal;
+            }
+
+            .heading-row h2 {
+                font-size: clamp(0.8rem, 3.5vw, 1rem);
+            }
+
+            .img-container,
+            .img-container + .img-container {
+                box-sizing: border-box;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 100%;
+                padding: 0 0.25rem;
+            }
+
+            .heading-row + .img-container > a:nth-child(3) {
+                grid-column: 1 / -1;
+                justify-self: center;
+                width: 50%;
+            }
         }
 
         body {
@@ -71,13 +116,13 @@
         <h2><a href="about.html">About</a></h2>
     </div>
     <div class="img-container">
-        <a href="animation.html"><img src="indexgif/higaruma.gif" alt="higaruma" style="width: 32.5vmax; height: 33vmax; object-fit: cover;"></a>
-        <a href="animation.html"><img src="indexgif/lupin.gif" alt="lupin" style="width: 32.5vmax; height: 33vmax; object-fit: cover;"></a>
-        <a href="animation.html"><img src="indexgif/Kamina.gif?v=3eed5dc" alt="kamina" style="width: 32.5vmax; height: 33vmax; object-fit: cover;"></a>
+        <a href="animation.html"><img src="indexgif/higaruma.gif" alt="higaruma"></a>
+        <a href="animation.html"><img src="indexgif/lupin.gif" alt="lupin"></a>
+        <a href="animation.html"><img src="indexgif/Kamina.gif?v=3eed5dc" alt="kamina"></a>
     </div>
     <div class="img-container">
-        <a href="storyboard.html"><img src="indexgif/storyboard.gif" alt="other" style="width: 32.5vmax; height: 33vmax; object-fit: cover;"></a>
-        <a href="about.html"><img src="indexgif/figure.gif" alt="other" style="width: 32.5vmax; height: 33vmax; object-fit: cover;"></a>
+        <a href="storyboard.html"><img src="indexgif/storyboard.gif" alt="other"></a>
+        <a href="about.html"><img src="indexgif/figure.gif" alt="other"></a>
     </div>    
     </body>
 </body>

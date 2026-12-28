@@ -55,10 +55,15 @@
             padding: 0 clamp(0.25rem, 2vw, 1.5rem);
             padding-right: 10px;
         }  
+        .media-columns {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            gap: 1rem;
+        }
+
+        .media-gallery,
         .video-container {
-            width: 40%;
-            margin-right: auto;
-            margin-left: auto;
+            min-width: 0;
         }
 
         .video-container video {
@@ -68,8 +73,8 @@
         }
 
         @media (max-width: 600px) {
-            .video-container {
-                width: 100%;
+            .media-columns {
+                grid-template-columns: 1fr;
             }
         }
         body {
@@ -90,6 +95,8 @@
         <h2><a href="storyboard.html">Storyboard</a></h2>
         <h2><a href="about.html">About</a></h2>
     </div>
-    <div class="video-container">
-        <video src="animation/animation reel.mov" controls></video>
+    <div class="media-columns">
+        <div class="video-container">
+            <video src="animation/animation reel.mov" controls></video>
+        </div>
     </div>
