@@ -8,8 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <style>
         h1 {
-            font: 1.87em "Arial Black", sans-serif;
-            font-size: clamp(0.65rem, 2.4vw, 1.87em);
+            font: clamp(0.65rem, 2.4vw, 1.87em) "Arial Black", sans-serif;
             color: #000080;
             letter-spacing: 0.06em;
             padding-top: 1%;
@@ -17,8 +16,7 @@
         
         }
         h2 {
-            font: 1.46em "Arial", sans-serif;
-            font-size: clamp(0.65rem, 1.8vw, 1.46em);
+            font: clamp(0.65rem, 1.8vw, 1.46em) "Arial", sans-serif;
             color: #959595;
             letter-spacing: 0.05em;
             white-space: nowrap;
@@ -34,7 +32,6 @@
             justify-content: space-between;
             gap: clamp(0.25rem, 2vw, 2em);
             padding: 0 clamp(0.25rem, 2vw, 1.5rem);
-            padding-right: 10px;
         }
         .img-container {
             display: grid;
@@ -55,15 +52,15 @@
             aspect-ratio: 32.5 / 33;
             object-fit: cover;
             mask-image:
-                linear-gradient(to right, transparent, #000 1.5%, #000 95.5%, transparent),
-                linear-gradient(to bottom, transparent, #000 1.5%, #000 95.5%, transparent);
-            mask-composite: intersect;
-            transition: transform 0.2s ease;
+                linear-gradient(to right, transparent, #000 1.5%, #000 99%, transparent),
+                linear-gradient(to bottom, transparent, #000 1.5%, #000 99%, transparent);
+            mask-composite: multiply;    
+            transition: transform 0.2s ease opacity 0.2s ease;
         }
 
         .img-container img:hover {
-            transform: scale(1.02);
-            opacity: 0.5;
+            mix-blend-mode: color-burn;
+            
         }
 
         @media (max-width: 600px) {
@@ -89,7 +86,7 @@
             .img-container,
             .img-container + .img-container {
                 box-sizing: border-box;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(3, minmax(0, 1fr));
                 max-width: 100%;
                 padding: 0 0.25rem;
             }
