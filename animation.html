@@ -45,8 +45,10 @@
         }  
         .media-columns {
             display: grid;
-            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
             gap: clamp(0.25rem, 2vw, 1rem);
+            box-sizing: border-box;
+            padding-right: 4vw;
         }
 
         .video-column,
@@ -55,8 +57,20 @@
         }
 
         .video-container {
-            margin-top: 4vh;
             margin-left: 4vw;
+            width: calc(100% - 4vw);
+        }
+
+        .main-media-tag {
+            display: block;
+            margin: 4vh 0 clamp(0.35rem, 1vw, 0.75rem) 4vw;
+            width: calc(100% - 4vw);
+            color: #6c6c6c;
+            font: 1.56em "Arial", sans-serif;
+            font-size: calc(clamp(0.65rem, 1.8vw, 1.46em) + 1pt);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-align: center;
         }
 
         .main-media {
@@ -75,16 +89,13 @@
 
         .media-preview-list {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: minmax(0, 1fr);
             gap: clamp(0.5rem, 1.5vw, 1rem);
             min-width: 0;
-            margin: clamp(0.5rem, 1.5vw, 1rem) 0 0 4vw;
+            margin: 0;
         }
 
         .media-sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: clamp(0.5rem, 1.5vw, 1rem);
             min-width: 0;
             margin-top: 4vh;
         }
@@ -99,24 +110,19 @@
             cursor: pointer;
         }
 
-        .media-tag {
+        .media-preview-tag {
             display: block;
-            max-width: 100%;
-            padding: 0;
-            border: 0;
-            background: transparent;
+            margin: 0 0 clamp(0.25rem, 0.5vw, 0.5rem);
             color: #6c6c6c;
             font: 1.56em "Arial", sans-serif;
             font-size: clamp(0.65rem, 1.8vw, 1.46em);
             letter-spacing: 0.05em;
             overflow-wrap: anywhere;
             text-align: left;
-            text-decoration: underline;
-            cursor: pointer;
         }
 
-        .media-tag:hover,
-        .media-tag:focus-visible,
+        .media-preview-button:hover .media-preview-tag,
+        .media-preview-button:focus-visible .media-preview-tag,
         .media-preview-button:focus-visible {
             color: #0000ff;
             text-decoration: underline;
@@ -143,24 +149,25 @@
     </div>
     <div class="media-columns">
         <section class="video-column" aria-label="Videos">
+            <div class="main-media-tag" id="main-media-tag" aria-live="polite"></div>
             <div class="video-container" id="main-media-container">
                 <video class="main-media" src="animation/animation reel.mov" controls></video>
             </div>
-            <div class="media-preview-list" aria-label="Video previews"></div>
         </section>
         <nav class="media-sidebar" aria-label="Available media">
+            <div class="media-preview-list" aria-label="Media previews"></div>
         </nav>
     </div>
     <script>
         const mediaItems = [
             { name: "Animation Reel", src: "animation/animation reel.mov", type: "video" },
-            { name: "Lupin", src: "animation/lupin.mp4", type: "video" },
-            { name: "Higaruma", src: "animation/higaruma.mp4", type: "video" },
-            { name: "Kamina Walk", src: "animation/kaminawalkgif.webp", type: "image" }
+            { name: "Lupin Test", src: "animation/lupin.mp4", type: "video" },
+            { name: "Higaruma Test", src: "animation/higaruma.mp4", type: "video" },
+            { name: "Kamina Walk Test", src: "animation/kaminawalkgif.webp", type: "image" }
         ];
         const mainMediaContainer = document.querySelector("#main-media-container");
+        const mainMediaTag = document.querySelector("#main-media-tag");
         const mediaPreviewList = document.querySelector(".media-preview-list");
-        const mediaSidebar = document.querySelector(".media-sidebar");
         let activeMedia = mediaItems[0];
 
         function createMediaElement(media, isPreview) {
@@ -187,28 +194,22 @@
         }
 
         function renderMediaOptions() {
-            const previews = mediaItems.map((media) => {
+            const previews = mediaItems.filter((media) => media !== activeMedia).map((media) => {
                 const previewButton = document.createElement("button");
                 previewButton.className = "media-preview-button";
                 previewButton.type = "button";
                 previewButton.setAttribute("aria-label", `Show ${media.name} in the main player`);
-                previewButton.setAttribute("aria-pressed", String(media === activeMedia));
+                const previewTag = document.createElement("span");
+                previewTag.className = "media-preview-tag";
+                previewTag.textContent = media.name;
+                previewButton.append(previewTag);
                 previewButton.append(createMediaElement(media, true));
                 previewButton.addEventListener("click", () => selectMedia(media));
                 return previewButton;
             });
-            const tags = mediaItems.map((media) => {
-                const tag = document.createElement("button");
-                tag.className = "media-tag";
-                tag.type = "button";
-                tag.textContent = media.name;
-                tag.setAttribute("aria-pressed", String(media === activeMedia));
-                tag.addEventListener("click", () => selectMedia(media));
-                return tag;
-            });
 
             mediaPreviewList.replaceChildren(...previews);
-            mediaSidebar.replaceChildren(...tags);
+            mainMediaTag.textContent = activeMedia.name;
         }
 
         function selectMedia(media) {
