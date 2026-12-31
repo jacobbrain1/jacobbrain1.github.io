@@ -7,69 +7,228 @@
     <title>Jacob Brain</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        h1 {
-            font: 1.87em "Arial Black", sans-serif;
-            font-size: clamp(0.65rem, 2.4vw, 1.87em);
-            color: #000080;
+         h1 {
+            font: clamp(0.65rem, 2.4vw, 1.87em) "Arial Black", sans-serif;
+            font-style: oblique;
+            color: #d4ff00;
             letter-spacing: 0.06em;
             padding-top: 1%;
             white-space: nowrap;
         }
+        h1:hover{
+            color:#ffffff;
+            mix-blend-mode: color-dodge;
+            letter-spacing: 0.07em;
+        }
         h2 {
-            font: 1.46em "Arial", sans-serif;
-            font-size: clamp(0.65rem, 1.8vw, 1.46em);
-            color: #959595;
+            font: clamp(0.45rem, 1.8vw, 1.16em) "Arial", sans-serif;
+            color:#bbff00;
+            font-weight: bold;
             letter-spacing: 0.05em;
-            white-space: nowrap;
+            text-transform: uppercase;
+            font-style: oblique;
+            display: inline-block;
+            transform: skewX(2deg) scaleY(.75);
+            transition: transform 0.09s ease-out;
         }
         h2:hover {
-            color: #0000ff;
+            color: rgb(255, 255, 255);
             text-decoration: underline;
-            letter-spacing: 0.08em;
+            mix-blend-mode: color-dodge;
+            letter-spacing: 0.055em;
+            display: inline-block;
+            transform: skewX(10deg) scaleY(.69);
         }
-        h3 {
-            font: 1.56em "Arial", sans-serif;
-            font-size: clamp(0.65rem, 1.8vw, 1.46em);
-            color: #6c6c6c;
+       h3 {
+            font: clamp(0.45rem, 1.8vw, 1.16em) "Arial", sans-serif;
+            color:#bbff00;
+            font-weight: bold;
             letter-spacing: 0.05em;
-            white-space: nowrap;
+            text-transform: uppercase;
+            font-style: oblique;
+            display: inline-block;
+            transform: skewX(2deg) scaleY(.75);
+            transition: transform 0.09s ease-out;
             text-decoration: underline;
         }
-        .heading-row {
+        h4 {
+            color: rgb(255, 255, 255);
+            font: clamp(0.45rem, 1.8vw, 1.16em) "Arial", sans-serif;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-style: oblique;
+            display: inline-block;
+            transform: skewX(2deg) scaleY(.75);
+        }
+        h4:hover,
+        .thumbnail-item:hover h4 {
+            display: inline-block;
+            transform:skewX(30deg);
+            mix-blend-mode: luminosity;
+        }
+        h5 {
+             font: clamp(0.65rem, 2.4vw, 1.87em) "Arial Black", sans-serif;
+            color: #ffffff;
+            letter-spacing: 0.06em;
+            padding-top: 1%;
+            white-space: nowrap;
+            text-transform: uppercase;
+            transform: scaleY(.55);
+        }
+         .heading-row {
             display: flex;
             align-items: baseline;
-            justify-content: space-between;
-            gap: clamp(0.25rem, 2vw, 2em);
-            padding: 0 clamp(0.25rem, 2vw, 1.5rem);
+            justify-content: flex-start;
+            gap: clamp(0.65rem, 2vw, 2.5rem);
+            padding: 0 clamp(0.25rem, 2vw, 3rem);
+        }
+        .heading-row h1 {
+            margin-left: 6%;
+            margin-right: 12%;
+        }
+        .heading-row h2 {
+            margin-left: 4%;
+        }
+        .heading-row h2:last-child {
+            margin-right: 20%;
         }
         body {
             margin: 0;
             min-height: 100vh;
-            background: linear-gradient(to bottom, #ffffff, #e8e8eb);
+            background: linear-gradient(to bottom, #001aff, #000000);
         }
         a {
             text-decoration: none;
             color: inherit;
         }
-     img, video {
-             max-width: 100%;
-             height: auto;
-             display: block;
+        .gallery {
+        display: grid;
+        width: 100%;
+        box-sizing: border-box;
+        grid-template-columns: minmax(0, .25fr) minmax(0, 4fr) minmax(0, 1fr) minmax(0, .25fr);
+        gap: 16px;
+        align-items: start;
         }
 
-        
+        .featured {
+        grid-column: 2;
+        }
+
+        /* Left column (large image) */
+        .featured img, .featured video {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin-top: 1vh;
+        }
+
+        /* Right column (stacked thumbnails) */
+        .thumbnails {
+        display: flex;
+        grid-column: 3;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 13vh;
+        }
+
+        .media-title {
+            text-align: center;
+            margin: 0 0 -5px;
+        }
+
+        .featured .media-title {
+            text-align: center;
+            margin-top: 2vh;
+        }
+
+        .thumbnail-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        }
+
+        .thumbnail-item img, .thumbnail-item video {
+        width: 100%;
+        height: auto;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+        mix-blend-mode: screen;
+        }
+
+        .thumbnail-item img:hover, .thumbnail-item video:hover{
+        transform: scale(1.02);
+        opacity: 0.85;
+        }
+
     </style>
 </head>
 <body>
-    <div class="heading-row">
+     <div class="heading-row">
         <h1><a href="index.html" >Jacob Brain | Animator</a></h1>
         <h3><a href="animation.html">Animation</a></h3>
         <h2><a href="storyboard.html">Storyboard</a></h2>
         <h2><a href="about.html">About</a></h2>
     </div>
-   <video src="animation/animation reel.mov" controls autoplay muted loop></video>
-   <video src="animation/lupin.mp4" controls autoplay muted loop></video>
-   <video src="animation/higaruma.mp4" controls autoplay muted loop></video>
-   <img src="animation/kaminawalkgif.webp"autoplay loop>
+<div class="gallery">
+  <!-- Left column: larger active image -->
+  <div class="featured">
+    <h5 class="media-title">Animation Reel</h5>
+    <video id="main-image" src="animation/animation reel.mp4" controls autoplay loop></video>
+  </div>
+
+  <!-- Right column: clickable thumbnails -->
+  <div class="thumbnails" id="thumbnail-list">
+    <div class="thumbnail-item">
+      <h4 class="media-title">Jujutsu Kaisen Test</h4>
+      <video src="animation/higaruma.mp4" autoplay loop muted></video>
+    </div>
+    <div class="thumbnail-item">
+      <h4 class="media-title">Lupin III Test</h4>
+      <video src="animation/lupin.mp4" autoplay loop muted></video>
+    </div>
+    <div class="thumbnail-item">
+      <h4 class="media-title">Kamina Walk Test</h4>
+      <img src="animation/kaminawalk.webp" alt="Kamina Walk Test">
+    </div>
+  </div>
+  <!-- swaps images on click -->
+<script>
+const featured = document.querySelector(".featured");
+const thumbnailList = document.getElementById("thumbnail-list");
+
+function createThumbnail(media) {
+    if (media instanceof HTMLVideoElement) {
+        media.controls = false;
+        media.muted = true;
+        media.setAttribute("muted", "");
+    }
+    return media;
+}
+
+thumbnailList.addEventListener("click", (event) => {
+    const thumbnail = event.target.closest(".thumbnail-item");
+    if (!thumbnail || !thumbnailList.contains(thumbnail)) return;
+
+    const mainMedia = featured.querySelector("video, img");
+    const mainTitle = featured.querySelector(".media-title");
+    const thumbnailTitle = thumbnail.querySelector(".media-title");
+    const previewMedia = thumbnail.querySelector("video, img");
+
+    const currentTitle = mainTitle.textContent;
+    mainTitle.textContent = thumbnailTitle.textContent;
+    thumbnailTitle.textContent = currentTitle;
+
+    featured.replaceChild(previewMedia, mainMedia);
+    thumbnail.append(createThumbnail(mainMedia));
+
+    if (previewMedia instanceof HTMLVideoElement) {
+        previewMedia.controls = true;
+        previewMedia.removeAttribute("muted");
+        previewMedia.muted = false;
+    }
+});
+
+</script>
 </body>
 </html>

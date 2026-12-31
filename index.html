@@ -9,29 +9,49 @@
     <style>
         h1 {
             font: clamp(0.65rem, 2.4vw, 1.87em) "Arial Black", sans-serif;
-            color: #000080;
+            font-style: oblique;
+            color: #d4ff00;
             letter-spacing: 0.06em;
             padding-top: 1%;
             white-space: nowrap;
         
         }
         h2 {
-            font: clamp(0.65rem, 1.8vw, 1.46em) "Arial", sans-serif;
-            color: #959595;
+            font: clamp(0.45rem, 1.8vw, 1.16em) "Arial", sans-serif;
+            color:#bbff00;
+            font-weight: bold;
             letter-spacing: 0.05em;
-            white-space: nowrap;
+            text-transform: uppercase;
+            font-style: oblique;
+            display: inline-block;
+            transform: skewX(2deg) scaleY(.75);
+            transition: transform 0.09s ease-out;
         }
         h2:hover {
-            color: #0000ff;
+            color:#ffffff;
+            mix-blend-mode: color-dodge;
+            letter-spacing: 0.07em;
             text-decoration: underline;
-            letter-spacing: 0.08em;
-        }
+            letter-spacing: 0.055em;
+            display: inline-block;
+            transform: skewX(10deg) scaleY(.69);
+        }    
         .heading-row {
             display: flex;
             align-items: baseline;
-            justify-content: space-between;
-            gap: clamp(0.25rem, 2vw, 2em);
-            padding: 0 clamp(0.25rem, 2vw, 1.5rem);
+            justify-content: flex-start;
+            gap: clamp(0.65rem, 2vw, 2.5rem);
+            padding: 0 clamp(0.25rem, 2vw, 3rem);
+        }
+        .heading-row h1 {
+            margin-left: 6%;
+            margin-right: 12%;
+        }
+        .heading-row h2 {
+            margin-left: 4%;
+        }
+        .heading-row h2:last-child {
+            margin-right: 20%;
         }
         .img-container {
             display: grid;
@@ -52,14 +72,15 @@
             aspect-ratio: 32.5 / 33;
             object-fit: cover;
             mask-image:
-                linear-gradient(to right, transparent, #000 1.5%, #000 99%, transparent),
-                linear-gradient(to bottom, transparent, #000 1.5%, #000 99%, transparent);
-            mask-composite: multiply;    
+                linear-gradient(to right, transparent, #000 1%, #000 96%, transparent),
+                linear-gradient(to bottom, transparent, #000 1.6%, #000 96%, transparent);
+            mask-composite: intersect;
+            opacity: 0.95;
             transition: transform 0.2s ease opacity 0.2s ease;
         }
 
         .img-container img:hover {
-            mix-blend-mode: multiply;
+            mix-blend-mode: screen;
         }
 
         @media (max-width: 600px) {
@@ -72,6 +93,7 @@
 
             .heading-row h1 {
                 flex: 0 0 100%;
+                margin-right: 0;
                 padding-top: 0.5rem;
                 text-align: center;
                 font-size: clamp(1rem, 5vw, 1.4rem);
@@ -79,6 +101,7 @@
             }
 
             .heading-row h2 {
+                margin-right: 0;
                 font-size: clamp(0.8rem, 3.5vw, 1rem);
             }
 
@@ -96,12 +119,12 @@
                 width: 50%;
             }
         }
-
-        body {
+         body {
             margin: 0;
             min-height: 100vh;
-            background: linear-gradient(to bottom, #ffffff, #e8e8eb);
+            background: linear-gradient(to bottom, #001aff, #000000);
         }
+        
         a {
             text-decoration: none;
             color: inherit;
