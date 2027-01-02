@@ -7,53 +7,59 @@
     <title>Jacob Brain</title>
     <link rel="stylesheet" href="style.css">
     <style>
-         h1 {
+        h1 {
             font: clamp(0.65rem, 2.4vw, 1.87em) "Arial Black", sans-serif;
             font-style: oblique;
-            color: #d4ff00;
             letter-spacing: 0.06em;
             padding-top: 1%;
             white-space: nowrap;
+            transform: skewX(15deg) scaleY(0.75);
         }
-        h1:hover{
-            color:#ffffff;
-            mix-blend-mode: color-dodge;
-            letter-spacing: 0.07em;
+        h1:hover {
+            transform: skewX(10deg) scaleY(0.75);
+            display: inline-block;
+            letter-spacing: 0.055em;
         }
         h2 {
             font: clamp(0.45rem, 1.8vw, 1.16em) "Arial", sans-serif;
-            color:#bbff00;
+            color: lightlategray;
             font-weight: bold;
             letter-spacing: 0.05em;
-            text-transform: uppercase;
+            text-transform: lowercase;
             font-style: oblique;
             display: inline-block;
-            transform: skewX(2deg) scaleY(.75);
+            transform: skewX(17deg) scaleY(.75);
             transition: transform 0.09s ease-out;
         }
         h2:hover {
-            color: rgb(255, 255, 255);
-            text-decoration: underline;
-            mix-blend-mode: color-dodge;
             letter-spacing: 0.055em;
             display: inline-block;
             transform: skewX(10deg) scaleY(.69);
         }
-       h3 {
-            font: clamp(0.45rem, 1.8vw, 1.16em) "Arial", sans-serif;
-            color:#bbff00;
-            font-weight: bold;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
+        .rainbow-letters {
+            font: clamp(0.65rem, 2.4vw, 1.87em) "Arial Black", sans-serif;
             font-style: oblique;
+            white-space: nowrap;
             display: inline-block;
-            transform: skewX(2deg) scaleY(.75);
-            transition: transform 0.09s ease-out;
-            text-decoration: underline;
+            transform: skewX(18deg) scaleY(0.8);
+        }
+        .rainbow-letters span:nth-child(10n + 1) { color: #ef5350; }
+        .rainbow-letters span:nth-child(10n + 2) { color: #ab47bc; }
+        .rainbow-letters span:nth-child(10n + 3) { color: #651fff; }
+        .rainbow-letters span:nth-child(10n + 4) { color: #2196f3; }
+        .rainbow-letters span:nth-child(10n + 5) { color: #6176ff; }
+        .rainbow-letters span:nth-child(10n + 6) { color: #00bcd4; }
+        .rainbow-letters span:nth-child(10n + 7) { color: #4caf50; }
+        .rainbow-letters span:nth-child(10n + 8) { color: #4caf50; }
+        .rainbow-letters span:nth-child(10n + 9) { color: #f3c027; }
+        .rainbow-letters span:nth-child(10n + 10) { color: #ff8a67; }
+        .rainbow-letters span:nth-child(10n + 11) { color: #9c0300; }
+        .rainbow-letters span {
+            filter: url("#smooth");
         }
         h4 {
-            color: rgb(255, 255, 255);
-            font: clamp(0.45rem, 1.8vw, 1.16em) "Arial", sans-serif;
+            color: rgb(0, 0, 0);
+            font: clamp(0.35rem, 1.35vw, 0.96em) "Arial", sans-serif;
             font-weight: bold;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -62,26 +68,25 @@
             transform: skewX(2deg) scaleY(.75);
         }
         h4:hover,
-        .thumbnail-item:hover h4 {
-            display: inline-block;
+        .thumbnail-item h4:hover{
+            display: inline-block;      
             transform:skewX(30deg);
             mix-blend-mode: luminosity;
         }
         h5 {
-             font: clamp(0.65rem, 2.4vw, 1.87em) "Arial Black", sans-serif;
-            color: #ffffff;
-            letter-spacing: 0.06em;
+             font: clamp(0.65rem, 1.5vw, 1.87em) "Arial Black", sans-serif;
+            color: lightblue;
+            letter-spacing: -0.01em;
             padding-top: 1%;
             white-space: nowrap;
             text-transform: uppercase;
-            transform: scaleY(.55);
+            transform: scaleY(1.15) scalex(1.65);
         }
-         .heading-row {
+        .heading-row {
             display: flex;
             align-items: baseline;
             justify-content: flex-start;
-            gap: clamp(0.65rem, 2vw, 2.5rem);
-            padding: 0 clamp(0.25rem, 2vw, 3rem);
+            padding: 0 clamp(0.25rem, 2vw, 5rem);
         }
         .heading-row h1 {
             margin-left: 6%;
@@ -96,40 +101,37 @@
         body {
             margin: 0;
             min-height: 100vh;
-            background: linear-gradient(to bottom, #001aff, #000000);
         }
         a {
             text-decoration: none;
             color: inherit;
         }
         .gallery {
-        display: grid;
-        width: 100%;
-        box-sizing: border-box;
-        grid-template-columns: minmax(0, .25fr) minmax(0, 4fr) minmax(0, 1fr) minmax(0, .25fr);
-        gap: 16px;
-        align-items: start;
+            display: grid;
+            width: 100%;
+            box-sizing: border-box;
+            grid-template-columns: minmax(0, .25fr) minmax(0, 4fr) minmax(0, 1fr) minmax(0, .25fr);
+            gap: 16px;
+            align-items: start;
         }
 
         .featured {
-        grid-column: 2;
+            grid-column: 2;
         }
 
-        /* Left column (large image) */
         .featured img, .featured video {
-        width: 100%;
-        height: auto;
-        display: block;
-        margin-top: 1vh;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-top: 1vh;
         }
 
-        /* Right column (stacked thumbnails) */
         .thumbnails {
-        display: flex;
-        grid-column: 3;
-        flex-direction: column;
-        gap: 12px;
-        margin-top: 13vh;
+            display: flex;
+            grid-column: 3;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8vh;
         }
 
         .media-title {
@@ -143,30 +145,88 @@
         }
 
         .thumbnail-item {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
         }
 
         .thumbnail-item img, .thumbnail-item video {
-        width: 100%;
-        height: auto;
-        transition: transform 0.2s ease, opacity 0.2s ease;
-        mix-blend-mode: screen;
+            width: 100%;
+            height: auto;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            mix-blend-mode: screen;
         }
 
         .thumbnail-item img:hover, .thumbnail-item video:hover{
-        transform: scale(1.02);
-        opacity: 0.85;
+            transform: scale(1.02);
+            opacity: 0.85;
         }
 
+        @media (max-width: 600px) {
+            .heading-row {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.25rem 0.75rem;
+                padding: 0.5rem;
+            }
+            .heading-row h1 {
+                flex: 0 0 100%;
+                margin: 0;
+                padding-top: 0.5rem;
+                text-align: center;
+                font-size: clamp(1rem, 5vw, 1.4rem);
+                white-space: normal;
+            }
+            .heading-row h2,
+            .heading-row h2:last-child {
+                margin: 0;
+                font-size: clamp(0.8rem, 3.5vw, 1rem);
+            }
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 0 12px;
+            }
+            .featured {
+                grid-column: 1;
+            }
+            .thumbnails {
+                grid-column: 1;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+                margin-top: 8px;
+            }
+        }
     </style>
 </head>
 <body>
+     <svg aria-hidden="true" width="0" height="0" style="position: absolute;">
+        <defs>
+            <filter id="smooth">
+                <feMorphology operator="dilate" radius="0" />
+                <feGaussianBlur stdDeviation="3" />
+                <feComponentTransfer>
+                    <feFuncA type="table" tableValues="0 0 1 1" />
+                </feComponentTransfer>
+                <feComponentTransfer>
+                    <feFuncA type="table" tableValues="0 0 1 1" />
+                </feComponentTransfer>
+                <feComponentTransfer out="rounded1">
+                    <feFuncA type="table" tableValues="0 0 1 1" />
+                </feComponentTransfer>
+                <feComposite in2="rounded1" in="SourceGraphics" operator="in" />
+            </filter>
+        </defs>
+    </svg>
      <div class="heading-row">
-        <h1><a href="index.html" >Jacob Brain | Animator</a></h1>
-        <h3><a href="animation.html">Animation</a></h3>
+        <h1 class="rainbow-letters">
+            <a href="index.html">
+                <span>J</span><span>A</span><span>C</span><span>O</span><span>B</span><span>_</span><span>B</span><span>R</span><span>A</span><span>I</span><span>N</span>
+            </a>
+        </h1>
+        <h2><a href="animation.html">Animation</a></h2>
         <h2><a href="storyboard.html">Storyboard</a></h2>
         <h2><a href="about.html">About</a></h2>
     </div>

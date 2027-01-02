@@ -10,15 +10,35 @@
         h1 {
             font: clamp(0.65rem, 2.4vw, 1.87em) "Arial Black", sans-serif;
             font-style: oblique;
-            color: #d4ff00;
             letter-spacing: 0.06em;
             padding-top: 1%;
             white-space: nowrap;
-        
+            transform: skewX(15deg) scaleY(0.75);
+        }
+        h1:hover {
+            transform: skewX(10deg) scaleY(0.75);
+            display: inline-block;
+            letter-spacing: 0.055em;
         }
         h2 {
             font: clamp(0.45rem, 1.8vw, 1.16em) "Arial", sans-serif;
-            color:#bbff00;
+            color: lightlategray;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            text-transform: lowercase;
+            font-style: oblique;
+            display: inline-block;
+            transform: skewX(17deg) scaleY(.75);
+            transition: transform 0.09s ease-out;
+        }
+        h2:hover {
+            letter-spacing: 0.055em;
+            display: inline-block;
+            transform: skewX(10deg) scaleY(.69);
+        }
+        h3 {    
+            font: clamp(0.45rem, 1.8vw, 1.16em) "Arial", sans-serif;
+            color: blue;
             font-weight: bold;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -27,21 +47,37 @@
             transform: skewX(2deg) scaleY(.75);
             transition: transform 0.09s ease-out;
         }
-        h2:hover {
-            color:#ffffff;
-            mix-blend-mode: color-dodge;
-            letter-spacing: 0.07em;
-            text-decoration: underline;
+        h3:hover {
             letter-spacing: 0.055em;
             display: inline-block;
             transform: skewX(10deg) scaleY(.69);
-        }    
+        }
+        .rainbow-letters {
+            font: clamp(0.65rem, 2.4vw, 1.87em) "Arial Black", sans-serif;
+            font-style: oblique;
+            white-space: nowrap;
+            display: inline-block;
+            transform: skewX(18deg) scaleY(0.8);
+        }
+        .rainbow-letters span:nth-child(10n + 1) { color: #ef5350; }
+        .rainbow-letters span:nth-child(10n + 2) { color: #ab47bc; }
+        .rainbow-letters span:nth-child(10n + 3) { color: #651fff; }
+        .rainbow-letters span:nth-child(10n + 4) { color: #2196f3; }
+        .rainbow-letters span:nth-child(10n + 5) { color: #6176ff; }
+        .rainbow-letters span:nth-child(10n + 6) { color: #00bcd4; }
+        .rainbow-letters span:nth-child(10n + 7) { color: #4caf50; }
+        .rainbow-letters span:nth-child(10n + 8) { color: #4caf50; }
+        .rainbow-letters span:nth-child(10n + 9) { color: #f3c027; }
+        .rainbow-letters span:nth-child(10n + 10) { color: #ff8a67; }
+        .rainbow-letters span:nth-child(10n + 11) { color: #9c0300; }
+        .rainbow-letters span {
+            filter: url("#smooth");
+        }
         .heading-row {
             display: flex;
             align-items: baseline;
             justify-content: flex-start;
-            gap: clamp(0.65rem, 2vw, 2.5rem);
-            padding: 0 clamp(0.25rem, 2vw, 3rem);
+            padding: 0 clamp(0.25rem, 2vw, 5rem);
         }
         .heading-row h1 {
             margin-left: 6%;
@@ -57,32 +93,47 @@
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             width: 100%;
-            max-width: 97.5vmax;
+            max-width: 100vmax;
+            margin: 0 auto;
+        }
+        .img-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: 100%;
+            max-width: 100vmax;
             margin: 0 auto;
         }
 
         .img-container + .img-container {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            max-width: 65vmax;
+            width: calc(100% * 2 / 3);
+            max-width: none;
         }
 
         .img-container img {
             display: block;
             width: 100%;
-            aspect-ratio: 32.5 / 33;
+            aspect-ratio: 33 / 33;
             object-fit: cover;
             mask-image:
                 linear-gradient(to right, transparent, #000 1%, #000 96%, transparent),
                 linear-gradient(to bottom, transparent, #000 1.6%, #000 96%, transparent);
             mask-composite: intersect;
-            opacity: 0.95;
-            transition: transform 0.2s ease opacity 0.2s ease;
+            opacity: 0.965;
+            transition: opacity 0.2s ease;
         }
-
         .img-container img:hover {
-            mix-blend-mode: screen;
+            mix-blend-mode: multiply;
         }
-
+        body {
+            margin: 0;
+            min-height: 100vh;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
         @media (max-width: 600px) {
             .heading-row {
                 flex-wrap: wrap;
@@ -110,30 +161,52 @@
                 box-sizing: border-box;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
                 max-width: 100%;
-                padding: 0 0.25rem;
+            }
+
+            .img-container + .img-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: calc(100% * 2 / 3);
             }
 
             .heading-row + .img-container > a:nth-child(3) {
                 grid-column: 1 / -1;
                 justify-self: center;
                 width: 50%;
+            }  
+            .paragraph {
+                margin-left: 10%;
             }
-        }
-         body {
-            margin: 0;
-            min-height: 100vh;
-            background: linear-gradient(to bottom, #001aff, #000000);
-        }
-        
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+            .footer {
+                margin-left: 10%;
+            }
     </style>
 </head>
 <body>
-    <div class="heading-row">
-        <h1><a href="index.html" >Jacob Brain | Animator</a></h1>
+<svg aria-hidden="true" width="0" height="0" style="position: absolute;">
+        <defs>
+            <filter id="smooth">
+                <feMorphology operator="dilate" radius="0" />
+                <feGaussianBlur stdDeviation="3" />
+                <feComponentTransfer>
+                    <feFuncA type="table" tableValues="0 0 1 1" />
+                </feComponentTransfer>
+                <feComponentTransfer>
+                    <feFuncA type="table" tableValues="0 0 1 1" />
+                </feComponentTransfer>
+                <feComponentTransfer out="rounded1">
+                    <feFuncA type="table" tableValues="0 0 1 1" />
+                </feComponentTransfer>
+                <feComposite in2="rounded1" in="SourceGraphics" operator="in" />
+            </filter>
+        </defs>
+    </svg>
+     <div class="heading-row">
+        <h1 class="rainbow-letters">
+            <a href="index.html">
+                <span>J</span><span>A</span><span>C</span><span>O</span><span>B</span><span>_</span><span>B</span><span>R</span><span>A</span><span>I</span><span>N</span>
+                <span>-</span> <span>Portfolio</span
+            </a>
+        </h1>
         <h2><a href="animation.html">Animation</a></h2>
         <h2><a href="storyboard.html">Storyboard</a></h2>
         <h2><a href="about.html">About</a></h2>
