@@ -66,6 +66,32 @@
             text-decoration: underline;
             letter-spacing: 0.11em;
         }
+        h6 {
+            font: 1.1em "Arial", sans-serif;
+            color: blue;
+            font-weight: bold;
+            font-style: oblique;
+            text-transform: lowercase;
+            display: inline-block;
+            transform: skewX(21deg) scaleX(1.5) translateX(12px);
+            transition: transform 0.09s ease-out;
+        }
+        h6:hover {
+            text-decoration: underline;
+        }
+        h7 {
+            font: .95em "Arial", sans-serif;
+            color: rgb(0, 154, 178);
+            font-weight: bold;
+            font-style: oblique;
+            text-transform: lowercase;
+            display: inline-block;
+            transform: skewX(21deg) scaleX(1.5) translateX(12px);
+            transition: transform 0.09s ease-out;
+        }
+        h7:hover {
+            text-decoration: underline;
+        }
         .heading-row {
             display: flex;
             align-items: baseline;
@@ -87,9 +113,14 @@
             margin-right: 30%;
         }
         .email {
+            margin-left: 30%;   
+            margin-bottom: -1%;
+        }   
+        .social-row {
             margin-left: 30%;
-
-        }    
+            display: flex;
+            gap: 50px;
+        }
         @media (max-width: 600px) {
             .heading-row {
                 flex-wrap: wrap;
@@ -108,6 +139,20 @@
             .heading-row h2 {
                 margin-right: 0;
                 font-size: clamp(0.8rem, 3.5vw, 1rem);
+            }
+            .social-row {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.25rem 0.75rem;
+                padding: 0.5rem;margin-left: 0;
+            }
+            .heading-row h7 {
+                flex: 0 0 100%;
+                margin-right: 0;
+                padding-top: 0.5rem;
+                text-align: center;
+                font-size: clamp(1rem, 5vw, 1.4rem);
+                white-space: normal;
             }
         }
         body {
@@ -136,5 +181,11 @@
         <p>Hello, My name is Jacob Brain. I am working on animations for my portfolio. My goal is to work as an animator</p>
         </div>
         <div class="email">
-            <a href="path_to_file" download="proposed_file_name">Download</a>
+            <h6><a href="about/Jacob_Brain_Resume.pdf" download="Resume">Resume</a></h6>
+
+        </div>
+        <div class="social-row">
+            <h7><a href="https://www.instagram.com/jacob.brain.a/">instagram</a></h7>
+            <h7><a href="https://x.com/jacobbrain100">X</a></h7>
+        </div>
     </div>

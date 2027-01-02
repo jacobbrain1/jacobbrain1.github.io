@@ -21,7 +21,7 @@
             letter-spacing: 0.055em;
         }
         h2 {
-            font: clamp(0.45rem, 1.8vw, 1.16em) "Arial", sans-serif;
+            font: clamp(0.45rem, 1.9vw, 1.16em) "Arial", sans-serif;
             color: lightlategray;
             font-weight: bold;
             letter-spacing: 0.05em;
@@ -62,25 +62,33 @@
             font: clamp(0.35rem, 1.35vw, 0.96em) "Arial", sans-serif;
             font-weight: bold;
             letter-spacing: 0.05em;
-            text-transform: uppercase;
+            text-transform: inherit;
             font-style: oblique;
             display: inline-block;
-            transform: skewX(2deg) scaleY(.75);
+            transform: skewX(17deg) scaleY(.75);
+            transition: transform 0.09s ease-out;
         }
         h4:hover,
-        .thumbnail-item h4:hover{
-            display: inline-block;      
-            transform:skewX(30deg);
-            mix-blend-mode: luminosity;
+        .thumbnail-item h4:hover{   
+            letter-spacing: 0.055em;
+            display: inline-block;
+            transform: skewX(10deg) scaleY(.69);
         }
         h5 {
              font: clamp(0.65rem, 1.5vw, 1.87em) "Arial Black", sans-serif;
-            color: lightblue;
+            font-weight: bold;
             letter-spacing: -0.01em;
             padding-top: 1%;
             white-space: nowrap;
-            text-transform: uppercase;
-            transform: scaleY(1.15) scalex(1.65);
+            text-transform: inherit;
+            transform: scaleY(1.15) scalex(1.55);
+            background: linear-gradient(to right, rgb(0, 255, 85), #a519e1);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 1.2px rgb(255, 255, 255);
+            paint-order: stroke;
+            opacity: 0.9;
         }
         .heading-row {
             display: flex;
@@ -172,7 +180,7 @@
             }
             .heading-row h1 {
                 flex: 0 0 100%;
-                margin: 0;
+                margin-right: 0;
                 padding-top: 0.5rem;
                 text-align: center;
                 font-size: clamp(1rem, 5vw, 1.4rem);
@@ -180,7 +188,7 @@
             }
             .heading-row h2,
             .heading-row h2:last-child {
-                margin: 0;
+                margin-right: 0;
                 font-size: clamp(0.8rem, 3.5vw, 1rem);
             }
             .gallery {
@@ -202,7 +210,7 @@
     </style>
 </head>
 <body>
-     <svg aria-hidden="true" width="0" height="0" style="position: absolute;">
+     <svg aria-hidden="true" width="0" height="0" style="position: absolute;"s>
         <defs>
             <filter id="smooth">
                 <feMorphology operator="dilate" radius="0" />
@@ -224,6 +232,7 @@
         <h1 class="rainbow-letters">
             <a href="index.html">
                 <span>J</span><span>A</span><span>C</span><span>O</span><span>B</span><span>_</span><span>B</span><span>R</span><span>A</span><span>I</span><span>N</span>
+                <span>-</span> <span>Portfolio</span>
             </a>
         </h1>
         <h2><a href="animation.html">Animation</a></h2>
